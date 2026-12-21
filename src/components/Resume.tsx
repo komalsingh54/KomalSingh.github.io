@@ -6,7 +6,7 @@ import { trackDownload } from "@/lib/gtag";
 const stats = [
   { icon: Briefcase, value: "11+", label: "Years Experience" },
   { icon: Building2, value: "4", label: "Companies" },
-  { icon: Award, value: "7+", label: "Certifications" },
+  { icon: Award, value: "9+", label: "Certifications" },
   { icon: Code2, value: "25+", label: "Technologies" },
 ];
 
@@ -45,7 +45,16 @@ const certifications = [
   { name: "Salesforce Agentforce Certification", verified: true },
   { name: "Salesforce Commerce Cloud Developer", verified: true },
   { name: "Salesforce Commerce Cloud Certification", verified: true },
-    { name: "AWS Solutions Architect Professional", verified: true },
+  { name: "Microsoft AI-103 Azure Agent Certificate", verified: true },
+  {
+    name: "GitHub Copilot Certification",
+    verified: true,
+    details: [
+      "Credential ID: 2C1E59277443C376",
+      "Certification number: 4M6F83-C7A354",
+    ],
+  },
+  { name: "AWS Solutions Architect Professional", verified: true },
   { name: "AWS Certified Solutions Architect – Associate", verified: true },
   { name: "Apache Kafka", verified: true },
   { name: "Kubernetes", verified: true },
@@ -150,13 +159,18 @@ export default function Resume() {
           <h3 className="font-display text-sm uppercase tracking-[0.3em] text-muted-foreground mb-6">Certifications</h3>
           <div className="grid sm:grid-cols-2 gap-4">
             {certifications.map((cert) => (
-              <div key={cert.name} className="glass border-gradient rounded-xl px-5 py-4 flex items-center gap-3">
+              <div key={cert.name} className="glass border-gradient rounded-xl px-5 py-4 flex items-start gap-3">
                 {cert.verified ? (
-                  <CheckCircle size={18} className="text-foreground shrink-0" />
+                  <CheckCircle size={18} className="text-foreground shrink-0 mt-0.5" />
                 ) : (
-                  <Award size={18} className="text-muted-foreground shrink-0" />
+                  <Award size={18} className="text-muted-foreground shrink-0 mt-0.5" />
                 )}
-                <p className="text-sm text-foreground">{cert.name}</p>
+                <div>
+                  <p className="text-sm text-foreground">{cert.name}</p>
+                  {cert.details?.map((detail) => (
+                    <p key={detail} className="text-xs text-muted-foreground mt-1">{detail}</p>
+                  ))}
+                </div>
               </div>
             ))}
           </div>

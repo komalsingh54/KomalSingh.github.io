@@ -164,7 +164,7 @@ export default function Hero() {
             {[
               { num: "11+", label: "Years" },
               { num: "25+", label: "Technologies" },
-              { num: "7+", label: "Certifications" },
+              { num: "9+", label: "Certifications" },
             ].map((s, i) => (
               <motion.div
                 key={s.label}

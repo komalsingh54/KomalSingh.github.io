@@ -1,5 +1,8 @@
 import { motion } from "framer-motion";
 import { Download, Briefcase, Building2, Award, Code2, CheckCircle } from "lucide-react";
+import { FaAws, FaMicrosoft, FaSalesforce } from "react-icons/fa6";
+import { SiApachekafka, SiGithub, SiKubernetes } from "react-icons/si";
+import type { IconType } from "react-icons";
 import { Button } from "@/components/ui/button";
 import { trackDownload } from "@/lib/gtag";
 
@@ -41,23 +44,29 @@ const skills = [
   },
 ];
 
-const certifications = [
-  { name: "Salesforce Agentforce Certification", verified: true },
-  { name: "Salesforce Commerce Cloud Developer", verified: true },
-  { name: "Salesforce Commerce Cloud Certification", verified: true },
-  { name: "Microsoft AI-103 Azure Agent Certificate", verified: true },
+const certifications: Array<{
+  name: string;
+  verified: boolean;
+  icon: IconType;
+  details?: string[];
+}> = [
+  { name: "Salesforce Agentforce Certification", verified: true, icon: FaSalesforce },
+  { name: "Salesforce Commerce Cloud Developer", verified: true, icon: FaSalesforce },
+  { name: "Salesforce Commerce Cloud Certification", verified: true, icon: FaSalesforce },
+  { name: "Microsoft AI-103 Azure Agent Certificate", verified: true, icon: FaMicrosoft },
   {
     name: "GitHub Copilot Certification",
     verified: true,
+    icon: SiGithub,
     details: [
       "Credential ID: 2C1E59277443C376",
       "Certification number: 4M6F83-C7A354",
     ],
   },
-  { name: "AWS Solutions Architect Professional", verified: true },
-  { name: "AWS Certified Solutions Architect – Associate", verified: true },
-  { name: "Apache Kafka", verified: true },
-  { name: "Kubernetes", verified: true },
+  { name: "AWS Solutions Architect Professional", verified: true, icon: FaAws },
+  { name: "AWS Certified Solutions Architect – Associate", verified: true, icon: FaAws },
+  { name: "Apache Kafka", verified: true, icon: SiApachekafka },
+  { name: "Kubernetes", verified: true, icon: SiKubernetes },
 ];
 
 export default function Resume() {
@@ -159,14 +168,19 @@ export default function Resume() {
           <h3 className="font-display text-sm uppercase tracking-[0.3em] text-muted-foreground mb-6">Certifications</h3>
           <div className="grid sm:grid-cols-2 gap-4">
             {certifications.map((cert) => (
-              <div key={cert.name} className="glass border-gradient rounded-xl px-5 py-4 flex items-start gap-3">
-                {cert.verified ? (
-                  <CheckCircle size={18} className="text-foreground shrink-0 mt-0.5" />
-                ) : (
-                  <Award size={18} className="text-muted-foreground shrink-0 mt-0.5" />
-                )}
-                <div>
-                  <p className="text-sm text-foreground">{cert.name}</p>
+              <div key={cert.name} className="glass border-gradient rounded-xl px-5 py-4 flex items-start gap-4 group">
+                <div className="w-10 h-10 rounded-xl bg-secondary/80 flex items-center justify-center shrink-0 text-foreground transition-transform duration-300 group-hover:scale-105">
+                  <cert.icon size={20} aria-hidden="true" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-sm text-foreground leading-5">{cert.name}</p>
+                    {cert.verified ? (
+                      <CheckCircle size={16} className="text-muted-foreground shrink-0 mt-0.5" aria-label="Verified" />
+                    ) : (
+                      <Award size={16} className="text-muted-foreground shrink-0 mt-0.5" />
+                    )}
+                  </div>
                   {cert.details?.map((detail) => (
                     <p key={detail} className="text-xs text-muted-foreground mt-1">{detail}</p>
                   ))}

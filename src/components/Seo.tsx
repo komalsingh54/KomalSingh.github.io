@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
+import { SeoCapture } from "@/lib/seoCapture";
 
 type SeoProps = {
   title: string;
@@ -10,7 +11,6 @@ type SeoProps = {
 };
 
 const SITE_URL = "https://resume.komal-singh.com";
-const DEFAULT_IMAGE = `${SITE_URL}/og-preview.png`;
 
 function upsertMeta(
   selector: string,
@@ -44,10 +44,13 @@ export default function Seo({
   title,
   description,
   path = "/",
-  image = DEFAULT_IMAGE,
+  image,
   type = "website",
   schema,
 }: SeoProps) {
+  const capture = useContext(SeoCapture);
+  if (capture) capture.metadata = { title, description, path, image, type, schema };
+
   useEffect(() => {
     const canonical = new URL(path, `${SITE_URL}/`).toString();
 
@@ -57,10 +60,12 @@ export default function Seo({
     upsertMeta('meta[property="og:description"]', { property: "og:description" }, description);
     upsertMeta('meta[property="og:url"]', { property: "og:url" }, canonical);
     upsertMeta('meta[property="og:type"]', { property: "og:type" }, type);
-    upsertMeta('meta[property="og:image"]', { property: "og:image" }, image);
+    if (image) upsertMeta('meta[property="og:image"]', { property: "og:image" }, image);
+    else document.querySelector('meta[property="og:image"]')?.remove();
     upsertMeta('meta[name="twitter:title"]', { name: "twitter:title" }, title);
     upsertMeta('meta[name="twitter:description"]', { name: "twitter:description" }, description);
-    upsertMeta('meta[name="twitter:image"]', { name: "twitter:image" }, image);
+    if (image) upsertMeta('meta[name="twitter:image"]', { name: "twitter:image" }, image);
+    else document.querySelector('meta[name="twitter:image"]')?.remove();
     upsertLink("canonical", canonical);
 
     const structuredDataId = "page-structured-data";

@@ -19,6 +19,7 @@ const Index = () => {
       jobTitle: "Solution Architect",
       url: "https://resume.komal-singh.com",
       email: "komalsingh54@gmail.com",
+      sameAs: ["https://www.linkedin.com/in/singh-komal/", "https://github.com/komalsingh54"],
       address: {
         "@type": "PostalAddress",
         addressLocality: "London",

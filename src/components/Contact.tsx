@@ -21,7 +21,7 @@ export default function Contact() {
     const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
     window.open(`mailto:komalsingh54@gmail.com?subject=${subject}&body=${body}`);
     trackContactSubmit();
-    toast({ title: "Opening your email client…" });
+    toast({ title: "Your email app should open with this message ready to send." });
     setForm({ name: "", email: "", message: "" });
   };
 
@@ -156,9 +156,12 @@ export default function Contact() {
                 className="bg-secondary/50 border-border"
               />
             </div>
+            <p className="text-sm text-muted-foreground">
+              This opens your email app with your message ready to send. Nothing is sent until you send it there.
+            </p>
             <Button type="submit" size="lg" className="w-full rounded-full font-display h-12">
               <Send className="mr-2" size={18} />
-              Send Message
+              Open Email App
             </Button>
           </motion.form>
         </div>

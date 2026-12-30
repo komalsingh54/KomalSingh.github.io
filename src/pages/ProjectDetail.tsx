@@ -8,14 +8,6 @@ import Seo from "@/components/Seo";
 import { projects } from "@/data/projects";
 import NotFound from "./NotFound";
 
-const placeholderPrompts = [
-  "Project context and client background",
-  "Architecture diagrams or platform scope",
-  "Delivery approach and team setup",
-  "Technical decisions and trade-offs",
-  "Screenshots, metrics, and business outcomes",
-];
-
 const ProjectDetail = () => {
   const { slug } = useParams();
   const project = projects.find((item) => item.slug === slug);
@@ -29,6 +21,11 @@ const ProjectDetail = () => {
   }
 
   const path = `/projects/${project.slug}`;
+  const projectFacts = [
+    { label: "Client", value: project.client },
+    { label: "Role", value: project.role },
+    { label: "Focus", value: project.period },
+  ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
   const schema = [
     {
       "@context": "https://schema.org",
@@ -101,20 +98,16 @@ const ProjectDetail = () => {
                 {project.summary}
               </p>
 
-              <div className="grid gap-4 md:grid-cols-3 mb-8">
-                <div className="rounded-2xl bg-secondary/70 px-5 py-4">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-display mb-2">Client</p>
-                  <p className="text-sm text-foreground">{project.client || "Add client details"}</p>
-                </div>
-                <div className="rounded-2xl bg-secondary/70 px-5 py-4">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-display mb-2">Role</p>
-                  <p className="text-sm text-foreground">{project.role || "Add role details"}</p>
-                </div>
-                <div className="rounded-2xl bg-secondary/70 px-5 py-4">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-display mb-2">Focus</p>
-                  <p className="text-sm text-foreground">{project.period || "Add delivery scope"}</p>
-                </div>
-              </div>
+              {projectFacts.length > 0 && (
+                <dl className="grid gap-4 md:grid-cols-3 mb-8">
+                  {projectFacts.map((fact) => (
+                    <div key={fact.label} className="rounded-2xl bg-secondary/70 px-5 py-4">
+                      <dt className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-display mb-2">{fact.label}</dt>
+                      <dd className="text-sm text-foreground">{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
 
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
@@ -164,19 +157,6 @@ const ProjectDetail = () => {
                 </article>
               )}
 
-              <article className="glass border-gradient rounded-2xl p-8">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-display mb-4">Placeholder Content Plan</p>
-                <div className="space-y-3">
-                  {placeholderPrompts.map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-xl bg-secondary/60 px-4 py-3 text-sm text-muted-foreground"
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </article>
             </div>
 
             <aside className="space-y-6">
@@ -197,10 +177,9 @@ const ProjectDetail = () => {
               )}
 
               <div className="glass border-gradient rounded-2xl p-8">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-display mb-4">Page Ready For Later</p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-display mb-4">Get in touch</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                  This page is intentionally structured so you can add deeper project
-                  details later without changing the route or layout again.
+                  Want to talk about similar architecture or delivery work?
                 </p>
                 <Button asChild className="rounded-full font-display w-full">
                   <Link to="/#contact">
@@ -208,18 +187,6 @@ const ProjectDetail = () => {
                     <ArrowUpRight size={16} className="ml-2" />
                   </Link>
                 </Button>
-              </div>
-
-              <div className="glass border-gradient rounded-2xl p-8">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-display mb-4">Suggested Sections</p>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li>Business context</li>
-                  <li>Architecture overview</li>
-                  <li>Constraints and trade-offs</li>
-                  <li>Delivery model</li>
-                  <li>Technical outcomes</li>
-                  <li>Screenshots or diagrams</li>
-                </ul>
               </div>
             </aside>
           </div>
